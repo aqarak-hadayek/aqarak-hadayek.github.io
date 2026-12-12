@@ -923,6 +923,7 @@ document.addEventListener("click", function(e){
   }
 }, true);
 function route(){
+  var lmEl = document.getElementById("lm"); if (lmEl) lmEl.hidden = true;
   var h = location.hash.replace("#", "");
   if (lastHash !== null) memo[lastHash] = window.scrollY;
   var back = lastView === "detail" && memo[h] !== undefined ? memo[h] : 0;

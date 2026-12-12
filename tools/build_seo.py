@@ -47,6 +47,20 @@ table{border-collapse:collapse;width:100%;background:var(--s);border-radius:12px
 .card img{width:100%;height:160px;object-fit:cover;display:block;background:#ddd}.card div{padding:10px 12px}.card small{color:var(--m)}
 footer{border-top:1px solid var(--l);margin-top:32px;color:var(--m);font-size:.9rem}ul.f{columns:2;padding-inline-start:20px}"""
 
+# تتبّع: نفس بيكسل الموقع + تسجيل الأحداث في شيت الليدز
+PIXEL = "1686350126238397"
+EV_URL = "https://script.google.com/macros/s/AKfycbxedFzuNzc2LhS7mqRC06kSxS1MazleYkSlidQE2JXj1IwR4ZEbZ9XqC7eVkeXtBsTJ/exec"
+TRACK = """<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','%s');fbq('track','PageView');
+(function(){var m=location.pathname.match(/\\/shaqa\\/([a-z]+-[0-9]+)/),code=m?m[1].toUpperCase():"";
+function ev(t,pl){try{fetch("%s",{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"ev",t:t,code:code,placement:pl})});}catch(e){}}
+if(code){fbq('track','ViewContent',{content_ids:[code],content_type:'home_listing'});ev("view","seo_page");}
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a");if(!a)return;var h=a.getAttribute("href")||"";
+if(h.indexOf("wa.me")!==-1){fbq('trackCustom','WhatsAppClick',{content_ids:code?[code]:[],placement:'seo_page'});ev("wa","seo_page");}
+else if(h.indexOf("tel:")===0){fbq('trackCustom','PhoneClick',{content_ids:code?[code]:[],placement:'seo_page'});ev("call","seo_page");}});})();
+</script>""" % (PIXEL, EV_URL)
+
 def page(path, ttl, desc, body, ld, image=None, canon_app=None):
     canon = url(path)
     ldj = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
@@ -61,6 +75,7 @@ def page(path, ttl, desc, body, ld, image=None, canon_app=None):
 <header><div class="w"><b><a href="{BASE}/">{e(NAME)}</a></b>{links}</div></header>
 <main class="w">{body}</main>
 <footer><div class="w"><p>{e(NAME)}: شقق إيجار وتمليك في {AREA}. للتواصل: <a href="tel:{PH}">{PH}</a></p></div></footer>
+{TRACK}
 </body></html>"""
     out = os.path.join(ROOT, path, "index.html")
     os.makedirs(os.path.dirname(out), exist_ok=True)

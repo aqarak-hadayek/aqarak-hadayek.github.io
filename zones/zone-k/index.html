@@ -18,4 +18,14 @@ footer{border-top:1px solid var(--l);margin-top:32px;color:var(--m);font-size:.9
 <header><div class="w"><b><a href="https://aqarahram.com/">عقارك</a></b><a href="https://aqarahram.com/rent/">شقق للإيجار</a> · <a href="https://aqarahram.com/sale/">شقق للبيع</a></div></header>
 <main class="w"><h1>شقق للبيع في منطقة ك، حدايق الأهرام</h1><p>الوحدات المتاحة في منطقة ك دلوقتي: 2.</p><div class="grid"><a class="card" href="https://aqarahram.com/shaqa/hs-225/"><img src="https://aqarahram.com/img/HS-225/02.jpg" alt="شقة 157 متر، 3 غرف للبيع في حدايق الأهرام" loading="lazy"><div><b>شقة 157 متر، 3 غرف</b><br><small>منطقة ك · كود HS-225</small><br><span class="price">2,355,000</span> <small>جنيه</small></div></a><a class="card" href="https://aqarahram.com/shaqa/hs-214/"><img src="https://aqarahram.com/img/HS-214/01.jpg" alt="شقة 210 متر، 3 غرف للبيع في حدايق الأهرام" loading="lazy"><div><b>شقة 210 متر، 3 غرف</b><br><small>منطقة ك · كود HS-214</small><br><span class="price">3,700,000</span> <small>جنيه</small></div></a></div></main>
 <footer><div class="w"><p>عقارك: شقق إيجار وتمليك في حدايق الأهرام. للتواصل: <a href="tel:01555652275">01555652275</a></p></div></footer>
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1686350126238397');fbq('track','PageView');
+(function(){var m=location.pathname.match(/\/shaqa\/([a-z]+-[0-9]+)/),code=m?m[1].toUpperCase():"";
+function ev(t,pl){try{fetch("https://script.google.com/macros/s/AKfycbxedFzuNzc2LhS7mqRC06kSxS1MazleYkSlidQE2JXj1IwR4ZEbZ9XqC7eVkeXtBsTJ/exec",{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"ev",t:t,code:code,placement:pl})});}catch(e){}}
+if(code){fbq('track','ViewContent',{content_ids:[code],content_type:'home_listing'});ev("view","seo_page");}
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a");if(!a)return;var h=a.getAttribute("href")||"";
+if(h.indexOf("wa.me")!==-1){fbq('trackCustom','WhatsAppClick',{content_ids:code?[code]:[],placement:'seo_page'});ev("wa","seo_page");}
+else if(h.indexOf("tel:")===0){fbq('trackCustom','PhoneClick',{content_ids:code?[code]:[],placement:'seo_page'});ev("call","seo_page");}});})();
+</script>
 </body></html>

@@ -53,6 +53,20 @@ textarea{min-height:90px;resize:vertical}
 .priv{border-color:var(--tag)}
 .mrow{display:grid;grid-template-columns:1fr 1.4fr 110px 40px;gap:8px;margin-bottom:8px}
 ol{padding-inline-start:20px;margin:8px 0}
+.tabs{flex-wrap:wrap}
+.tw{overflow-x:auto;padding:6px 14px}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{text-align:start;padding:9px 8px;border-top:1px solid var(--line);vertical-align:top;white-space:nowrap}
+th{border-top:0;color:var(--muted);font-weight:600;font-size:.8rem}
+td.wrapc{white-space:normal;min-width:170px}
+td input,td select{padding:6px 8px;min-width:120px}
+td small{color:var(--muted);display:block}
+.num{font-variant-numeric:tabular-nums;direction:ltr;text-align:end}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpis div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpis b{display:block;font-size:1.7rem;font-family:var(--font-display);font-variant-numeric:tabular-nums}
+.kpis span{color:var(--muted);font-size:.85rem}
+.st-new{color:var(--bad);font-weight:600}
 </style>
 </head>
 <body>
@@ -60,32 +74,44 @@ ol{padding-inline-start:20px;margin:8px 0}
 <header>
   <h1>لوحة تحكم عقارك</h1>
   <div class="tabs" id="tabs" hidden>
+    <button class="btn" data-tab="leads">العملاء</button>
+    <button class="btn" data-tab="stats">الإحصائيات</button>
     <button class="btn" data-tab="list">الشقق</button>
     <button class="btn" data-tab="site">إعدادات الموقع</button>
     <a class="btn" href="./" target="_blank" rel="noopener">افتح الموقع</a>
-    <button class="btn" data-tab="login">الربط</button>
+    <button class="btn" id="b-out">خروج</button>
   </div>
 </header>
 
 <section id="v-login">
-  <div class="card">
-    <h2 style="margin-top:0">اربط اللوحة بحساب GitHub</h2>
-    <p class="hint">اللوحة بتحفظ تعديلاتك في مخزن الموقع على GitHub. المفتاح بيتحفظ على جهازك ده بس، ومش بيتبعت لأي مكان غير GitHub.</p>
+  <div class="card" style="max-width:420px;margin:40px auto">
+    <h2 style="margin-top:0">دخول لوحة التحكم</h2>
     <form id="f-login" class="grid" style="margin-top:14px">
-      <label for="l-owner">اسم الحساب<input id="l-owner" dir="ltr" required></label>
-      <label for="l-repo">مخزن الموقع<input id="l-repo" dir="ltr" required></label>
-      <label for="l-priv">المخزن الخاص (بيانات العمارة والمالك)<input id="l-priv" dir="ltr"></label>
-      <label for="l-token" class="wide">المفتاح (Token)<input id="l-token" type="password" dir="ltr" autocomplete="off" required></label>
+      <label for="l-pass" class="wide">الباسورد<input id="l-pass" type="password" dir="ltr" autocomplete="current-password" required></label>
       <div class="wide"><button class="btn main" type="submit">دخول</button> <span id="l-msg" class="hint"></span></div>
     </form>
-    <h2>إزاي تجيب المفتاح</h2>
-    <ol class="hint">
-      <li>افتح github.com وإنت مسجّل دخول، وروح Settings ثم Developer settings ثم Personal access tokens ثم Fine-grained tokens.</li>
-      <li>دوس Generate new token، وفي Repository access اختار Only select repositories وحدد مخزن الموقع والمخزن الخاص.</li>
-      <li>في Permissions افتح Contents وخليها Read and write.</li>
-      <li>دوس Generate وانسخ المفتاح وحطه هنا.</li>
-    </ol>
   </div>
+</section>
+
+<section id="v-leads" hidden>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px">
+    <input id="lq" placeholder="دوّر بالاسم أو الرقم أو الكود" style="max-width:260px" aria-label="بحث في العملاء">
+    <select id="lf" style="max-width:170px" aria-label="فلتر الحالة"><option value="">كل الحالات</option></select>
+    <button class="btn" id="b-lref">تحديث</button>
+    <span class="hint" id="lcount"></span>
+  </div>
+  <div class="card tw"><table id="ltab"></table></div>
+</section>
+
+<section id="v-stats" hidden>
+  <div style="display:flex;gap:8px;align-items:center;margin-bottom:12px">
+    <select id="sr" style="max-width:170px" aria-label="الفترة"><option value="1">النهارده</option><option value="7" selected>آخر 7 أيام</option><option value="30">آخر 30 يوم</option><option value="60">آخر 60 يوم</option></select>
+    <button class="btn" id="b-sref">تحديث</button> <span class="hint" id="smsg2"></span>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <h2>يوم بيوم</h2><div class="card tw"><table id="dtab"></table></div>
+  <h2>أكتر الشقق تفاعل</h2><div class="card tw"><table id="ctab"></table></div>
+  <p class="hint">الزيارات والضغطات بتتسجل من وقت تشغيل اللوحة دي. العملاء المسجّلين من شيت الليدز.</p>
 </section>
 
 <section id="v-list" hidden>
@@ -178,20 +204,28 @@ ol{padding-inline-start:20px;margin:8px 0}
 </div>
 
 <script>
-var API = "https://api.github.com";
-var cfg = {}, data = null, dataSha = null, priv = null, privSha = null, cur = null, pend = [], pendVideo = null, delFiles = [];
-try { cfg = JSON.parse(localStorage.getItem("aqarak-admin") || "{}"); } catch (e) {}
+var ADMIN_API = "https://script.google.com/macros/s/AKfycbxedFzuNzc2LhS7mqRC06kSxS1MazleYkSlidQE2JXj1IwR4ZEbZ9XqC7eVkeXtBsTJ/exec";
+var cfg = {owner:"aqarak-hadayek", repo:"aqarak-hadayek.github.io", priv:"private-data", pass:""};
+var data = null, dataSha = null, priv = null, privSha = null, cur = null, pend = [], pendVideo = null, delFiles = [];
+try { cfg.pass = localStorage.getItem("aqarak-pass") || ""; } catch (e) {}
 function $(id){ return document.getElementById(id); }
-function show(v){ ["login","list","edit","site"].forEach(function(n){ $("v-" + n).hidden = n !== v; });
+var VIEWS = ["login","leads","stats","list","edit","site"];
+function show(v){ VIEWS.forEach(function(n){ $("v-" + n).hidden = n !== v; });
   Array.prototype.forEach.call(document.querySelectorAll("[data-tab]"), function(b){ b.classList.toggle("on", b.dataset.tab === v); }); }
 function say(el, text, kind){ el.textContent = text; el.className = kind || ""; }
-
+var ERR = {auth:"الباسورد غلط.", nopass:"لسه ما اتحطش باسورد للوحة في إعدادات السكريبت (ADMIN_PASS).", notoken:"مفتاح GitHub لسه ما اتحطش في إعدادات السكريبت (GH_TOKEN)، فتعديل الشقق مقفول.", moved:"الصف اتغيّر في الشيت. دوس تحديث وجرّب تاني."};
+function api(action, payload){
+  var body = {action:action, pass:cfg.pass}; for (var k in (payload || {})) body[k] = payload[k];
+  return fetch(ADMIN_API, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(body)})
+    .then(function(r){ return r.json(); })
+    .then(function(j){ if (!j.ok) throw new Error(ERR[j.error] || j.error || "خطأ"); return j; });
+}
 function gh(path, opt){
   opt = opt || {};
-  opt.headers = {"Authorization":"Bearer " + cfg.token, "Accept":"application/vnd.github+json"};
-  return fetch(API + path, opt).then(function(r){
-    if (r.status === 404) return null;
-    return r.json().then(function(j){ if (!r.ok) throw new Error(j.message || r.status); return j; });
+  return api("gh", {method:opt.method || "GET", path:path, body:opt.body ? JSON.parse(opt.body) : null}).then(function(j){
+    if (j.status === 404) return null;
+    if (j.status >= 400) throw new Error((j.json && j.json.message) || j.status);
+    return j.json;
   });
 }
 function utf8ToB64(t){ var b = new TextEncoder().encode(t), s = ""; for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s); }
@@ -210,29 +244,86 @@ function del(repo, path){
 }
 
 // ---- دخول وتحميل
+var ghOk = false;
 function load(){
-  say($("l-msg"), "بحمّل البيانات...");
-  return getJson(cfg.repo, "data.json").then(function(d){
-    if (!d) throw new Error("مش لاقي data.json في المخزن. راجع اسم الحساب والمخزن.");
-    data = d.json; dataSha = d.sha; data.listings = data.listings || []; data.hashes = data.hashes || {}; data.site = data.site || {};
-    if (!cfg.priv) { priv = null; return; }
-    return getJson(cfg.priv, "private.json").then(function(p){ priv = p ? p.json : {}; privSha = p ? p.sha : null; })
-      .catch(function(){ priv = null; });
-  }).then(function(){ $("tabs").hidden = false; say($("l-msg"), ""); renderList(); show("list"); });
+  say($("l-msg"), "بدخل...");
+  return api("login").then(function(j){
+    ghOk = j.gh; try { localStorage.setItem("aqarak-pass", cfg.pass); } catch (err) {}
+    $("tabs").hidden = false; say($("l-msg"), ""); show("leads"); loadLeads();
+    if (!ghOk) return;
+    return getJson(cfg.repo, "data.json").then(function(d){
+      if (!d) throw new Error("مش لاقي data.json");
+      data = d.json; dataSha = d.sha; data.listings = data.listings || []; data.hashes = data.hashes || {}; data.site = data.site || {};
+      return getJson(cfg.priv, "private.json").then(function(p){ priv = p ? p.json : {}; privSha = p ? p.sha : null; }).catch(function(){ priv = null; });
+    });
+  });
 }
-$("l-owner").value = cfg.owner || "aqarak-hadayek"; $("l-repo").value = cfg.repo || "aqarak-hadayek.github.io"; $("l-priv").value = cfg.priv === undefined ? "private-data" : cfg.priv; $("l-token").value = cfg.token || "";
 $("f-login").addEventListener("submit", function(e){
-  e.preventDefault();
-  cfg = {owner:$("l-owner").value.trim(), repo:$("l-repo").value.trim(), priv:$("l-priv").value.trim(), token:$("l-token").value.trim()};
-  try { localStorage.setItem("aqarak-admin", JSON.stringify(cfg)); } catch (err) {}
-  load().catch(function(err){ say($("l-msg"), "ما اتربطش: " + err.message, "bad"); });
+  e.preventDefault(); cfg.pass = $("l-pass").value;
+  load().catch(function(err){ say($("l-msg"), err.message, "bad"); show("login"); });
 });
+$("b-out").addEventListener("click", function(){ cfg.pass = ""; try { localStorage.removeItem("aqarak-pass"); } catch (err) {} $("l-pass").value = ""; $("tabs").hidden = true; show("login"); });
 $("tabs").addEventListener("click", function(e){
   var t = e.target.dataset.tab; if (!t) return;
+  if ((t === "site" || t === "list") && !data) { alert(ghOk ? "البيانات لسه بتتحمّل، ثواني وجرّب تاني." : ERR.notoken); return; }
   if (t === "site") fillSite();
   if (t === "list") renderList();
+  if (t === "stats") loadStats();
   show(t);
 });
+
+// ---- العملاء (الليدز)
+var LEADS = [], STATUSES = ["جديد","اتكلمنا","مهتم","معاينة","مش مهتم","تم"];
+function esc(t){ return String(t == null ? "" : t).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+STATUSES.forEach(function(x){ var o = document.createElement("option"); o.value = x; o.textContent = x; $("lf").appendChild(o); });
+function when(iso){ var d = new Date(iso); if (isNaN(d)) return esc(iso); return d.toLocaleDateString("ar-EG", {day:"numeric", month:"short"}) + " " + d.toLocaleTimeString("ar-EG", {hour:"numeric", minute:"2-digit"}); }
+function loadLeads(){
+  say($("lcount"), "بحمّل...");
+  return api("leads").then(function(j){ LEADS = j.rows.reverse(); drawLeads(); }).catch(function(err){ say($("lcount"), err.message, "bad"); });
+}
+function drawLeads(){
+  var q = $("lq").value.trim(), f = $("lf").value;
+  var rows = LEADS.filter(function(l){ var st = l.status || "جديد"; return (!f || st === f) && (!q || (l.name + " " + l.phone + " " + l.code).indexOf(q) !== -1); });
+  var fresh = LEADS.filter(function(l){ return !l.status || l.status === "جديد"; }).length;
+  say($("lcount"), LEADS.length + " عميل، منهم " + fresh + " جديد");
+  $("ltab").innerHTML = "<tr><th>الوقت</th><th>العميل</th><th>الشقة</th><th>الحالة</th><th>ملاحظات</th></tr>" + (rows.length ? rows.map(function(l){
+    var ph = l.phone.replace(/[^0-9]/g, ""), st = l.status || "جديد";
+    return "<tr data-row='" + l.row + "'><td>" + when(l.time) + "<small>" + esc(l.placement) + "</small></td>"
+      + "<td><b>" + esc(l.name) + "</b><small dir='ltr'><a href='https://wa.me/2" + ph + "' target='_blank' rel='noopener'>" + esc(ph) + "</a> · <a href='tel:" + ph + "'>اتصال</a></small></td>"
+      + "<td class='wrapc'>" + (l.code ? "<span class='code'>" + esc(l.code) + "</span> " + esc(l.deal) + "<small>" + esc(l.title) + (l.price ? " · " + money(l.price) : "") + "</small>" : "استفسار عام") + "</td>"
+      + "<td><select class='ls" + (st === "جديد" ? " st-new" : "") + "'>" + STATUSES.concat(STATUSES.indexOf(st) === -1 ? [st] : []).map(function(x){ return "<option" + (x === st ? " selected" : "") + ">" + esc(x) + "</option>"; }).join("") + "</select></td>"
+      + "<td><input class='ln' value=\"" + esc(l.note) + "\" placeholder='اكتب ملاحظة'></td></tr>";
+  }).join("") : "<tr><td colspan='5'>مفيش عملاء بالفلتر ده.</td></tr>");
+}
+$("lq").addEventListener("input", drawLeads); $("lf").addEventListener("change", drawLeads); $("b-lref").addEventListener("click", loadLeads);
+$("ltab").addEventListener("change", function(e){
+  var tr = e.target.closest("tr[data-row]"); if (!tr) return;
+  var l = LEADS.filter(function(x){ return String(x.row) === tr.dataset.row; })[0]; if (!l) return;
+  var st = tr.querySelector(".ls").value, note = tr.querySelector(".ln").value;
+  api("leadSet", {row:l.row, id:l.id, status:st, note:note}).then(function(){ l.status = st; l.note = note; tr.querySelector(".ls").classList.toggle("st-new", st === "جديد"); say($("lcount"), "اتحفظ.", "good"); })
+    .catch(function(err){ say($("lcount"), "ما اتحفظش: " + err.message, "bad"); });
+});
+
+// ---- الإحصائيات
+var STATS = null, EVN = [["view","فتح شقة"],["wa","ضغطة واتساب"],["call","ضغطة اتصال"],["help","بحث ساعدني"],["lead","عميل سجّل رقمه"]];
+function loadStats(){
+  say($("smsg2"), "بحمّل...");
+  return api("stats").then(function(j){ STATS = j; say($("smsg2"), ""); drawStats(); }).catch(function(err){ say($("smsg2"), err.message, "bad"); });
+}
+function drawStats(){
+  if (!STATS) return;
+  var n = Number($("sr").value), keys = [], d = new Date(STATS.today + "T12:00:00");
+  for (var i = 0; i < n; i++) { keys.push(d.toISOString().slice(0, 10)); d.setDate(d.getDate() - 1); }
+  var tot = {}; keys.forEach(function(k){ var x = STATS.days[k] || {}; EVN.forEach(function(e){ tot[e[0]] = (tot[e[0]] || 0) + (x[e[0]] || 0); }); });
+  $("kpis").innerHTML = EVN.map(function(e){ return "<div><b>" + (tot[e[0]] || 0) + "</b><span>" + e[1] + "</span></div>"; }).join("");
+  $("dtab").innerHTML = "<tr><th>اليوم</th>" + EVN.map(function(e){ return "<th class='num'>" + e[1] + "</th>"; }).join("") + "</tr>" + keys.map(function(k){ var x = STATS.days[k] || {};
+    return "<tr><td dir='ltr' style='text-align:start'>" + k + "</td>" + EVN.map(function(e){ return "<td class='num'>" + (x[e[0]] || 0) + "</td>"; }).join("") + "</tr>"; }).join("");
+  var cs = Object.keys(STATS.codes).filter(Boolean).map(function(c){ var x = STATS.codes[c]; return {c:c, view:x.view || 0, wa:x.wa || 0, lead:x.lead || 0}; })
+    .sort(function(a, b){ return (b.lead - a.lead) || (b.wa - a.wa) || (b.view - a.view); }).slice(0, 25);
+  $("ctab").innerHTML = "<tr><th>الشقة</th><th class='num'>فتح</th><th class='num'>واتساب</th><th class='num'>عملاء</th></tr>" + (cs.length ? cs.map(function(x){
+    return "<tr><td><span class='code'>" + esc(x.c) + "</span></td><td class='num'>" + x.view + "</td><td class='num'>" + x.wa + "</td><td class='num'>" + x.lead + "</td></tr>"; }).join("") : "<tr><td colspan='4'>لسه مفيش بيانات (آخر 60 يوم).</td></tr>");
+}
+$("sr").addEventListener("change", drawStats); $("b-sref").addEventListener("click", loadStats);
 
 // ---- قائمة الشقق
 function money(n){ return Number(n || 0).toLocaleString("en-US"); }
@@ -421,7 +512,7 @@ $("f-site").addEventListener("submit", function(e){
     .catch(function(err){ say($("smsg"), "ما اتحفظش: " + err.message, "bad"); });
 });
 
-if (cfg.token) load().catch(function(err){ say($("l-msg"), "ما اتربطش: " + err.message, "bad"); show("login"); });
+if (cfg.pass) load().catch(function(err){ say($("l-msg"), err.message, "bad"); show("login"); });
 </script>
 </body>
 </html>

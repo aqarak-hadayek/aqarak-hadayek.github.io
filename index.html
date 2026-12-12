@@ -853,7 +853,11 @@ var memo = {}, lastHash = null, lastView = null;
 document.addEventListener("keydown", function(e){ if (e.key === "Escape") document.body.classList.remove("full", "sheet"); });
 
 // ---- Meta Pixel events
-function px(){ if (window.fbq) try { fbq.apply(null, arguments); } catch(e){} }
+var EVMAP = {ViewContent:"view", WhatsAppClick:"wa", PhoneClick:"call", HelpSearch:"help"};
+function px(){ if (window.fbq) try { fbq.apply(null, arguments); } catch(e){}
+  var t = EVMAP[arguments[1]], p = arguments[2] || {};
+  if (t && LEADS_URL && p.placement !== "after_lead") try { fetch(LEADS_URL, {method:"POST", mode:"no-cors", keepalive:true, headers:{"Content-Type":"text/plain;charset=utf-8"},
+    body:JSON.stringify({action:"ev", t:t, code:(p.content_ids || [""])[0], deal:p.content_category || "", zone:p.zone || "", placement:p.placement || ""})}); } catch(e){} }
 function aptParams(a){ return a ? {content_ids:[a.code], content_type:"home_listing", content_name:title(a), content_category:DEAL[a.deal].name, deal:a.deal, zone:a.zone || "", value:a.price, currency:"EGP"} : {}; }
 function aptFromHref(href){
   var t = ""; try { t = decodeURIComponent((href.split("text=")[1] || "")); } catch(e){}

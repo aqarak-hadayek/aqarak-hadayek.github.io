@@ -392,9 +392,9 @@ body.full .support,body.sheet .support{display:none}
 <!-- Meta Pixel -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init','1686350126238397');fbq('track','PageView');
+fbq('init','1178444808230420');fbq('track','PageView');
 </script>
-<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1686350126238397&ev=PageView&noscript=1"/></noscript>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1178444808230420&ev=PageView&noscript=1"/></noscript>
 </head>
 <body>
 <header class="top">
@@ -861,7 +861,8 @@ document.addEventListener("keydown", function(e){ if (e.key === "Escape") docume
 
 // ---- Meta Pixel events
 var EVMAP = {ViewContent:"view", WhatsAppClick:"wa", PhoneClick:"call", HelpSearch:"help"};
-function px(){ if (window.fbq) try { fbq.apply(null, arguments); } catch(e){}
+function px(){ if (window.fbq) try { fbq.apply(null, arguments);
+    if (arguments[1] === "PhoneClick" || (arguments[1] === "WhatsAppClick" && (arguments[2] || {}).placement === "after_lead")) fbq("track", "Contact", arguments[2] || {}); } catch(e){}
   var t = EVMAP[arguments[1]], p = arguments[2] || {};
   if (t && LEADS_URL && p.placement !== "after_lead") try { fetch(LEADS_URL, {method:"POST", mode:"no-cors", keepalive:true, headers:{"Content-Type":"text/plain;charset=utf-8"},
     body:JSON.stringify({action:"ev", t:t, code:(p.content_ids || [""])[0], deal:p.content_category || "", zone:p.zone || "", placement:p.placement || ""})}); } catch(e){} }

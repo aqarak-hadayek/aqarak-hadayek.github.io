@@ -48,7 +48,7 @@ table{border-collapse:collapse;width:100%;background:var(--s);border-radius:12px
 footer{border-top:1px solid var(--l);margin-top:32px;color:var(--m);font-size:.9rem}ul.f{columns:2;padding-inline-start:20px}"""
 
 # تتبّع: نفس بيكسل الموقع + تسجيل الأحداث في شيت الليدز
-PIXEL = "1686350126238397"
+PIXEL = "1178444808230420"
 EV_URL = "https://script.google.com/macros/s/AKfycbxedFzuNzc2LhS7mqRC06kSxS1MazleYkSlidQE2JXj1IwR4ZEbZ9XqC7eVkeXtBsTJ/exec"
 TRACK = """<script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');

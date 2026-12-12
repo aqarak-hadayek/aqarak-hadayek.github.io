@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin.html
 
-Sitemap: https://aqarak-hadayek.github.io/sitemap.xml
+Sitemap: https://aqarahram.com/sitemap.xml

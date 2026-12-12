@@ -5,7 +5,7 @@ import json, os, html, shutil, re
 from datetime import date
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BASE = os.environ.get("SITE_URL", "https://aqarak-hadayek.github.io").rstrip("/")
+BASE = os.environ.get("SITE_URL", "https://aqarahram.com").rstrip("/")
 AREA = "حدايق الأهرام"
 DEAL = {"rent": ("إيجار", "للإيجار", "جنيه / شهر"), "sale": ("تمليك", "للبيع", "جنيه")}
 ZL = {"أ": "a", "ب": "b", "ج": "g", "د": "d", "هـ": "h", "ه": "h", "و": "w", "ز": "z", "ح": "7", "ط": "t",

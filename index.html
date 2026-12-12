@@ -514,9 +514,9 @@ function favBtn(a, inline){
   var on = !!favs[a.code];
   return '<button type="button" class="fav' + (inline ? " inline" : "") + '" data-fav="' + a.code + '" aria-pressed="' + on + '" aria-label="' + (on ? "شيل من المحفوظة" : "احفظ الشقة") + '">' + ic("heart") + '</button>';
 }
-function cardHtml(a){
+function cardHtml(a, k){
   return '<article class="card">'
-    + '<div class="media"><div class="track" dir="ltr">' + a.imgs.map(function(src, i){ return '<a href="#' + slug(a) + '" tabindex="-1" aria-hidden="true"><img src="' + src + '" alt="" loading="lazy"' + (i ? ' decoding="async"' : '') + '></a>'; }).join("") + '</div>'
+    + '<div class="media"><div class="track" dir="ltr">' + a.imgs.map(function(src, i){ return '<a href="#' + slug(a) + '" tabindex="-1" aria-hidden="true"><img src="' + src + '" alt="" loading="' + (!i && k < 2 ? 'eager' : 'lazy') + '"' + (i ? ' decoding="async"' : '') + '></a>'; }).join("") + '</div>'
     + (a.imgs.length > 1 ? '<button type="button" class="cnav cprev" data-cnav="-1" aria-label="الصورة اللي قبلها">‹</button><button type="button" class="cnav cnext" data-cnav="1" aria-label="الصورة اللي بعدها">›</button>' : '')
     + '<span class="tag tag-' + a.deal + '">' + DEAL[a.deal].tag + '</span>'
     + '<span class="mcount"><span>' + ic("cam") + '<b class="cpos" dir="ltr">1 / ' + a.imgs.length + '</b></span>' + (a.video ? '<span>' + ic("play") + 'فيديو</span>' : '') + '</span></div>'

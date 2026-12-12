@@ -13,6 +13,273 @@
  "listings": [
   {
    "deal": "sale",
+   "added": "2026-12-12",
+   "hidden": false,
+   "kind": "شقة",
+   "gate": null,
+   "grade": null,
+   "finish": null,
+   "pnote": null,
+   "meters": [
+    [
+     "الكهربا",
+     "عداد",
+     "ok"
+    ],
+    [
+     "الغاز",
+     "عداد",
+     "ok"
+    ],
+    [
+     "المياه",
+     "عداد",
+     "ok"
+    ]
+   ],
+   "zone": "منطقة هـ",
+   "area": 165,
+   "rooms": 3,
+   "baths": 2,
+   "floor": 1,
+   "price": 3500000,
+   "feats": [
+    "واجهة",
+    "فيو مفتوح على الأهرامات",
+    "بلكونة على الواجهة",
+    "تحميل قديم"
+   ],
+   "desc": "شقة 165 متر واجهة تحميل قديم في الدور الأول، فيو مفتوح على الأهرامات وبلكونة على الواجهة. 3 غرف نوم و2 حمام وريسبشن. كاملة العدادات.",
+   "code": "HS-237",
+   "imgs": [
+    "img/HS-237/01.jpg",
+    "img/HS-237/02.jpg",
+    "img/HS-237/03.jpg",
+    "img/HS-237/04.jpg",
+    "img/HS-237/05.jpg"
+   ],
+   "video": "vid/HS-237.mp4",
+   "framed": true
+  },
+  {
+   "deal": "sale",
+   "added": "2026-12-12",
+   "hidden": false,
+   "kind": "شقة",
+   "gate": "البوابة الأولى",
+   "grade": null,
+   "finish": null,
+   "pnote": null,
+   "meters": [
+    [
+     "الكهربا",
+     "عداد",
+     "ok"
+    ],
+    [
+     "الغاز",
+     "عداد",
+     "ok"
+    ],
+    [
+     "الإنترنت",
+     "فايبر",
+     "ok"
+    ]
+   ],
+   "zone": "منطقة د",
+   "area": 165,
+   "rooms": 3,
+   "baths": 2,
+   "floor": 2,
+   "price": 2600000,
+   "feats": [
+    "واجهة",
+    "أسانسير",
+    "تحميل قديم",
+    "شارع سكني هادي",
+    "قريبة من الخدمات والمواصلات"
+   ],
+   "desc": "شقة 165 متر واجهة تحميل قديم في الدور التاني بأسانسير، في شارع سكني هادي قريب من الخدمات والمواصلات. 3 غرف و2 حمام وريسبشن ومطبخ. كاملة العدادات: كهربا وغاز وإنترنت فايبر.",
+   "code": "HS-236",
+   "imgs": [
+    "img/HS-236/01.jpg",
+    "img/HS-236/02.jpg",
+    "img/HS-236/03.jpg",
+    "img/HS-236/04.jpg",
+    "img/HS-236/05.jpg",
+    "img/HS-236/06.jpg"
+   ],
+   "video": "vid/HS-236.mp4",
+   "framed": true
+  },
+  {
+   "deal": "sale",
+   "added": "2026-12-12",
+   "hidden": false,
+   "kind": "شقة",
+   "gate": null,
+   "grade": "سوبر لوكس",
+   "finish": "new",
+   "pnote": "قابل للتفاوض عند الجدية",
+   "meters": [],
+   "zone": "منطقة ص",
+   "area": 135,
+   "rooms": 3,
+   "baths": 2,
+   "floor": 2,
+   "price": 2400000,
+   "feats": [
+    "أول سكن",
+    "مطبخ"
+   ],
+   "desc": "شقة 135 متر في الدور التاني، أول سكن وتشطيب سوبر لوكس. 3 غرف نوم و2 حمام ومطبخ.",
+   "code": "HS-235",
+   "imgs": [
+    "img/HS-235/01.jpg",
+    "img/HS-235/02.jpg",
+    "img/HS-235/03.jpg",
+    "img/HS-235/04.jpg",
+    "img/HS-235/05.jpg",
+    "img/HS-235/06.jpg"
+   ],
+   "video": "vid/HS-235.mp4",
+   "framed": true
+  },
+  {
+   "deal": "sale",
+   "added": "2026-12-12",
+   "hidden": false,
+   "kind": "شقة",
+   "gate": null,
+   "grade": null,
+   "finish": "used",
+   "pnote": null,
+   "meters": [
+    [
+     "الكهربا",
+     "عداد",
+     "ok"
+    ],
+    [
+     "الغاز",
+     "عداد",
+     "ok"
+    ]
+   ],
+   "zone": "منطقة هـ",
+   "area": 190,
+   "rooms": 3,
+   "baths": 2,
+   "floor": 7,
+   "price": 2200000,
+   "feats": [
+    "واجهة",
+    "فيو الأهرامات",
+    "نموذج تصالح",
+    "كاميرات وإنتركم في العمارة",
+    "مدخل رخام"
+   ],
+   "desc": "شقة 190 متر واجهة في الدور السابع، فيو الأهرامات من جميع المنافذ. 3 غرف نوم و2 حمام وريسبشن. مسكونة من 8 سنين، كاملة العدادات غاز وكهربا، ومعاها نموذج تصالح. العمارة فيها كاميرات وإنتركم ومدخل رخام.",
+   "code": "HS-234",
+   "imgs": [
+    "img/HS-234/01.jpg",
+    "img/HS-234/02.jpg",
+    "img/HS-234/03.jpg",
+    "img/HS-234/04.jpg",
+    "img/HS-234/05.jpg"
+   ],
+   "video": "vid/HS-234.mp4",
+   "framed": true
+  },
+  {
+   "deal": "sale",
+   "added": "2026-12-12",
+   "hidden": false,
+   "kind": "شقة",
+   "gate": null,
+   "grade": "سوبر لوكس",
+   "finish": null,
+   "pnote": null,
+   "meters": [
+    [
+     "الكهربا",
+     "عداد",
+     "ok"
+    ],
+    [
+     "الغاز",
+     "عداد",
+     "ok"
+    ]
+   ],
+   "code": "HS-233",
+   "zone": "منطقة ح",
+   "area": 130,
+   "rooms": 3,
+   "baths": 2,
+   "floor": 2,
+   "price": 2300000,
+   "feats": [
+    "واجهة",
+    "عمارة شيك"
+   ],
+   "desc": "شقة 130 متر واجهة في الدور التاني، تشطيب سوبر لوكس في عمارة شيك جدًا. 3 غرف و2 حمام، وفيها عداد كهربا وعداد غاز.",
+   "imgs": [
+    "img/HS-233/01.jpg",
+    "img/HS-233/02.jpg",
+    "img/HS-233/03.jpg",
+    "img/HS-233/04.jpg",
+    "img/HS-233/05.jpg",
+    "img/HS-233/06.jpg",
+    "img/HS-233/07.jpg",
+    "img/HS-233/08.jpg",
+    "img/HS-233/09.jpg",
+    "img/HS-233/10.jpg",
+    "img/HS-233/11.jpg",
+    "img/HS-233/12.jpg",
+    "img/HS-233/13.jpg"
+   ],
+   "video": null,
+   "framed": false
+  },
+  {
+   "deal": "sale",
+   "added": "2026-12-12",
+   "hidden": false,
+   "kind": "شقة",
+   "gate": null,
+   "grade": null,
+   "finish": null,
+   "pnote": null,
+   "meters": [],
+   "zone": "منطقة ح",
+   "area": 140,
+   "rooms": 3,
+   "baths": 2,
+   "floor": 1,
+   "price": 2400000,
+   "feats": [
+    "واجهة",
+    "بلكونة على الواجهة",
+    "ريسبشن"
+   ],
+   "desc": "شقة 140 متر واجهة في الدور الأول. 3 غرف نوم و2 حمام وريسبشن وبلكونة على الواجهة.",
+   "code": "HS-232",
+   "imgs": [
+    "img/HS-232/01.jpg",
+    "img/HS-232/02.jpg",
+    "img/HS-232/03.jpg",
+    "img/HS-232/04.jpg",
+    "img/HS-232/05.jpg",
+    "img/HS-232/06.jpg",
+    "img/HS-232/07.jpg"
+   ],
+   "video": "vid/HS-232.mp4",
+   "framed": true
+  },
+  {
+   "deal": "sale",
    "added": "2026-11-20",
    "hidden": false,
    "code": "HS-231",
@@ -1692,6 +1959,48 @@
   "img/HS-230/01.jpg": "020442037107e01fc21fc61fce1ff83ff81ff81f900f1c0e0e0c1a0c191c1438",
   "img/HS-230/02.jpg": "006c000c042c340e300f3c0f1c869b0698069c869cf2d7f2e27e687f63bb13f3",
   "img/HS-230/03.jpg": "fe00fe00fc00fc00fc00fc80f800ff80ff00fe00fe009000dc00fc263e633fe7",
-  "img/HS-230/04.jpg": "04ce82c685b9c732ff82ff06fe0efe0efe0ebc46f85ee03ec01cc03e01b70203"
+  "img/HS-230/04.jpg": "04ce82c685b9c732ff82ff06fe0efe0efe0ebc46f85ee03ec01cc03e01b70203",
+  "img/HS-232/01.jpg": "f5a77c07790fe10fe10f610e710e710efa1efb1ef81e701e6c1c781cd89cd880",
+  "img/HS-232/02.jpg": "1c060606a306010383f3c273c173c1e3e1c3e1c3c1c3d1e3e1e3f782fd82ff82",
+  "img/HS-232/03.jpg": "000100077e038b02e183c217781f1c1e3c5e3c5e3c063fc01fc0ff80ff80ffa0",
+  "img/HS-232/04.jpg": "1f001f821b829b828b828cc28dc2cf06cf86478645a644e247c0278007803f20",
+  "img/HS-232/05.jpg": "7d007c07fc07fc06fc06fc06fc0c7c20ff803f981f0e070f03c001c120632063",
+  "img/HS-232/06.jpg": "1ff91f7f0fe14e610e200e230e334f3237003f3037e03fd037e01ff01fbc1fd7",
+  "img/HS-232/07.jpg": "4b23030301b9181dcaed22dc0098d482ff80ffc0ffc0ffc0fec07fe07fd17fb0",
+  "img/HS-234/01.jpg": "003f002f002f0076606460e680eef06cf438f41e692771eb75f9d1f180867002",
+  "img/HS-234/02.jpg": "cc04cc048d30cf31ce71ce63cf03dc703e70fe30cc30c038c098e1c8f1ef7c0e",
+  "img/HS-234/03.jpg": "06e0064a024a014601f8019800180218029c012801ec03cc878e071e021f032f",
+  "img/HS-234/04.jpg": "7005b07acb23c1a3e433e43b707338477905d187c00fe21ae018c038c018e008",
+  "img/HS-234/05.jpg": "8380830093409ec01cc35ece3eba159a0d322f36387179f8f9f8fdf8fff0ff80",
+  "img/HS-235/01.jpg": "930096001c00188038002c40ac888888009100918003093308330007000e800c",
+  "img/HS-235/02.jpg": "9e9a1f100fb4c790c78411a63d383558f76834d034d09823da23bb037c02de00",
+  "img/HS-235/03.jpg": "c0f7c47fc077c065e83f6233721d7816782e3a2b13ac37652be03ee41fa44e24",
+  "img/HS-235/04.jpg": "5d23f8028400ee40ea40ee01fe017900f802a1028080814060406200a000c002",
+  "img/HS-235/05.jpg": "bcb13d313f213d637d637d677f477a467ac67ecffa8ff89ff89fa19fa1bff13f",
+  "img/HS-235/06.jpg": "93494d4935098e08950a9512d512be109c00bc04b814dc10cc00cc00f400f900",
+  "img/HS-236/01.jpg": "07ff0bfe9bfec3fc6254625562554055025106b10ed31fc31ffb3ff97ff87ff9",
+  "img/HS-236/02.jpg": "bbf9fff87fc01e9806180618021802180718071807180b188f186f906f3bef20",
+  "img/HS-236/03.jpg": "1fff3fff3fff3fe43fc03fc03fe03ee806e006e20774037c0074023502140654",
+  "img/HS-236/04.jpg": "7ffe3ffe1dfc19f01ce014dcccdcdcd870cc78cc78d8d8d870d878e878f878f9",
+  "img/HS-236/05.jpg": "ff838fff9f0fbfcfff8f7f8f7fcf5fcf5fcf5fcf4fcf39cf3a4f3e0f301f22ff",
+  "img/HS-236/06.jpg": "27382270b0a0fb004f408cd89e709f103f182f182f382e39383138317c30f830",
+  "img/HS-237/01.jpg": "9fc08fc48f84868407b5bf95b1e9e10bc1c2c3b0cf38ef081ee23f87701f301f",
+  "img/HS-237/02.jpg": "004f0207001c008c088408050a04aa01821d831fc3dc074c0c4f070f8f1f8e67",
+  "img/HS-237/03.jpg": "ff80ff00ff000f000f80cef8cef047f846fd1f85fcc3e302ce8438e0e0f0c0e8",
+  "img/HS-237/04.jpg": "80006000c000e000e240f3c0f1c6f0477003701f3c232c001c411c60ac10ae00",
+  "img/HS-237/05.jpg": "808780b798ec81e4f3ecf095c687468c68fc687460fc31f038e0b640b000907e",
+  "img/HS-233/01.jpg": "e1ffe0ffe0f7c9f701ff4affceffcef7eef7e2f7e0f7c2f7827780f78077c237",
+  "img/HS-233/02.jpg": "8e038c038673c7f1c701c793a7d3fc407c41ffc1ce41c701c70487488766a6b7",
+  "img/HS-233/03.jpg": "c038e079e0f7c1fc03f88360a100e187c0894089608d608d008d008c00cc90cc",
+  "img/HS-233/04.jpg": "010c00040006f7009a3018b303f303f303f307f28ff0eff0eff0c7f8bf887dc0",
+  "img/HS-233/05.jpg": "ffe0ffe07fe071a330ffb8ff98fd98bc98b59cfcf8fef099c0bd20bd73116e30",
+  "img/HS-233/06.jpg": "c7fefcfe0e0c61e7e1c2e1d8c198819881c081d09f80ff00fe00fc00f880f380",
+  "img/HS-233/07.jpg": "57ff27ff07ff07ff07ff07fe03fe03fef3ffff80ff80fb60e600e610e834c092",
+  "img/HS-233/08.jpg": "ff61f601f265d125d8a5d8a5d8a5d8a7d8a7d925dc05f007f903f903f843f703",
+  "img/HS-233/09.jpg": "89f60fe483cc81cd80c983c91c1d875e839ebe1ebe1ec370f060b08063c04ba0",
+  "img/HS-233/10.jpg": "7f0c7fc07cf270f330f330f330e033803780bfc0bfe09fe0ffe0ffe0ff80ef00",
+  "img/HS-233/11.jpg": "00f0000004bbe46be165e3ad61e560a027a007f880dc00000000008001000040",
+  "img/HS-233/12.jpg": "c800c800f780b38cde68d062c031e031e031e030e030fe30ff30fb30fc60f080",
+  "img/HS-233/13.jpg": "3c003e00dfa0ffc07fc07fc03fc03fc03fc03fe07fc07fa03c803c800f208c20"
  }
 }

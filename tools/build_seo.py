@@ -60,6 +60,11 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 if(h.indexOf("wa.me")!==-1){fbq('trackCustom','WhatsAppClick',{content_ids:code?[code]:[],placement:'seo_page'});ev("wa","seo_page");}
 else if(h.indexOf("tel:")===0){fbq('trackCustom','PhoneClick',{content_ids:code?[code]:[],placement:'seo_page'});ev("call","seo_page");}});})();
 </script>""" % (PIXEL, EV_URL)
+CLARITY = "zskcirojpc"
+TRACK += """
+<script>
+(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","%s");
+</script>""" % CLARITY
 
 def page(path, ttl, desc, body, ld, image=None, canon_app=None):
     canon = url(path)
